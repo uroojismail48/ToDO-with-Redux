@@ -1,0 +1,178 @@
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root{
+  --bg1:#0f172a;
+  --bg2:#1e293b;
+  --glass:rgba(255,255,255,0.08);
+  --border:rgba(255,255,255,0.15);
+  --text:#ffffff;
+  --muted:#cbd5e1;
+  --primary:#38bdf8;
+  --primary2:#0ea5e9;
+  --danger:#ef4444;
+  --shadow:0 20px 40px rgba(0,0,0,0.35);
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Poppins',sans-serif;
+  min-height:100vh;
+  background:linear-gradient(135deg,var(--bg1),var(--bg2));
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  color:var(--text);
+}
+
+/* Main App Box */
+#root{
+  width:100%;
+  max-width:600px;
+}
+
+.container{
+  width:100%;
+  padding:28px;
+  border-radius:24px;
+  background:var(--glass);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border:1px solid var(--border);
+  box-shadow:var(--shadow);
+}
+
+/* Heading */
+h1{
+  text-align:center;
+  font-size:2rem;
+  margin-bottom:22px;
+  font-weight:700;
+  letter-spacing:1px;
+}
+
+/* Form */
+form{
+  display:flex;
+  gap:12px;
+  margin-bottom:24px;
+}
+
+input{
+  flex:1;
+  padding:14px 16px;
+  border:none;
+  outline:none;
+  border-radius:14px;
+  background:rgba(255,255,255,0.09);
+  color:#fff;
+  font-size:1rem;
+}
+
+input::placeholder{
+  color:var(--muted);
+}
+
+input:focus{
+  box-shadow:0 0 0 2px rgba(56,189,248,.35);
+}
+
+/* Add Button */
+button{
+  border:none;
+  outline:none;
+  cursor:pointer;
+  border-radius:14px;
+  padding:12px 18px;
+  font-size:0.95rem;
+  font-weight:600;
+  transition:0.25s ease;
+}
+
+form button{
+  background:linear-gradient(135deg,var(--primary),var(--primary2));
+  color:#fff;
+}
+
+form button:hover{
+  transform:translateY(-2px);
+  opacity:.95;
+}
+
+/* Todo List */
+ul{
+  list-style:none;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+li{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:14px;
+  padding:14px 16px;
+  border-radius:16px;
+  background:rgba(255,255,255,0.07);
+  border:1px solid rgba(255,255,255,0.08);
+  color:#fff;
+  word-break:break-word;
+}
+
+/* Delete Button */
+li button{
+  background:rgba(239,68,68,0.15);
+  color:#fff;
+  min-width:42px;
+}
+
+li button:hover{
+  background:var(--danger);
+  transform:scale(1.06);
+}
+
+/* Scroll if too many todos */
+.todos-list{
+  max-height:350px;
+  overflow-y:auto;
+  padding-right:4px;
+}
+
+.todos-list::-webkit-scrollbar{
+  width:6px;
+}
+
+.todos-list::-webkit-scrollbar-thumb{
+  background:rgba(255,255,255,0.2);
+  border-radius:10px;
+}
+
+/* Responsive */
+@media (max-width:600px){
+  .container{
+    padding:20px;
+  }
+
+  h1{
+    font-size:1.6rem;
+  }
+
+  form{
+    flex-direction:column;
+  }
+
+  form button{
+    width:100%;
+  }
+
+  li{
+    padding:12px;
+  }
+}
